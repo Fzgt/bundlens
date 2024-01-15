@@ -1,0 +1,23 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "bundlens"
+version = "0.0.0"
+description = "Analyze frontend bundle stats (webpack / Vite / Rollup) from the terminal"
+readme = "README.md"
+requires-python = ">=3.10"
+license = { text = "MIT" }
+authors = [{ name = "Chris Sun" }]
+dependencies = [
+    "rich>=13.0",
+    "tomli>=2.0; python_version < '3.11'",
+]
+
+[project.urls]
+Homepage = "https://github.com/Fzgt/bundlens"
+Issues = "https://github.com/Fzgt/bundlens/issues"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/bundlens"]
