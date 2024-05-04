@@ -1,0 +1,38 @@
+{
+  "tool": "vite",
+  "output": [
+    {
+      "type": "chunk",
+      "fileName": "assets/index-4f2c.js",
+      "name": "index",
+      "isEntry": true,
+      "isDynamicEntry": false,
+      "modules": {
+        "src/main.ts": { "renderedLength": 2100, "originalLength": 2900 },
+        "src/App.vue": { "renderedLength": 3600, "originalLength": 4800 }
+      },
+      "viteMetadata": {
+        "importedCss": ["assets/index-9a1b.css"],
+        "importedAssets": []
+      }
+    },
+    {
+      "type": "chunk",
+      "fileName": "assets/vendor-77de.js",
+      "name": "vendor",
+      "isEntry": false,
+      "isDynamicEntry": true,
+      "modules": {
+        "node_modules/vue/dist/vue.runtime.esm-bundler.js": {
+          "renderedLength": 54000,
+          "originalLength": 63000
+        }
+      }
+    },
+    {
+      "type": "asset",
+      "fileName": "assets/index-9a1b.css",
+      "source": ".btn{color:#fff;padding:8px 16px}"
+    }
+  ]
+}
