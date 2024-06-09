@@ -1,0 +1,36 @@
+{
+  "output": [
+    {
+      "type": "chunk",
+      "fileName": "index.js",
+      "name": "index",
+      "isEntry": true,
+      "isDynamicEntry": false,
+      "imports": ["vendor.js"],
+      "modules": {
+        "src/main.js": { "renderedLength": 1800, "originalLength": 2600 },
+        "src/router.js": { "renderedLength": 2400, "originalLength": 3100 }
+      }
+    },
+    {
+      "type": "chunk",
+      "fileName": "vendor.js",
+      "name": "vendor",
+      "isEntry": false,
+      "isDynamicEntry": false,
+      "imports": [],
+      "modules": {
+        "node_modules/vue/dist/vue.runtime.esm-bundler.js": {
+          "renderedLength": 52000,
+          "originalLength": 61000
+        },
+        "node_modules/pinia/dist/pinia.mjs": { "renderedLength": 9400, "originalLength": 12000 }
+      }
+    },
+    {
+      "type": "asset",
+      "fileName": "style.css",
+      "source": "body{margin:0}"
+    }
+  ]
+}
