@@ -58,16 +58,52 @@ def _split_path(name: str) -> list[str]:
     return parts or [name]
 
 
-def build_tree(modules: Iterable[Module], root_name: str = "root") -> TreeNode:
-    """Build a nested :class:`TreeNode` from ``modules``, summing sizes upward."""
+def package_name(name: str) -> str | None:
+    """Return the ``node_modules/<pkg>`` root for a vendor path, else ``None``.
+
+    Handles scoped packages (``@scope/name``) and nested ``node_modules`` by
+    keying on the *last* ``node_modules`` segment in the path.
+    """
+    parts = _split_path(name)
+    if "node_modules" not in parts:
+        return None
+    last = len(parts) - 1 - parts[::-1].index("node_modules")
+    rest = parts[last + 1 :]
+    if not rest:
+        return None
+    if rest[0].startswith("@") and len(rest) >= 2:
+        pkg = "/".join(rest[:2])
+    else:
+        pkg = rest[0]
+    return f"node_modules/{pkg}"
+
+
+def build_tree(
+    modules: Iterable[Module],
+    root_name: str = "root",
+    *,
+    collapse_vendors: bool = False,
+) -> TreeNode:
+    """Build a nested :class:`TreeNode` from ``modules``, summing sizes upward.
+
+    When ``collapse_vendors`` is set, every file under a ``node_modules``
+    package folds into a single leaf for that package, which keeps treemaps
+    readable when an app pulls in a few hundred dependency files.
+    """
     root = TreeNode(name=root_name)
     for module in modules:
-        parts = _split_path(module.name)
+        collapsed = package_name(module.name) if collapse_vendors else None
+        if collapsed is not None:
+            parts = _split_path(collapsed)
+            ident: str | None = None
+        else:
+            parts = _split_path(module.name)
+            ident = module.ident
         node = root
         root.size += module.size
         for index, part in enumerate(parts):
             node = node.child(part)
             node.size += module.size
-            if index == len(parts) - 1:
-                node.module_ident = module.ident
+            if index == len(parts) - 1 and ident is not None:
+                node.module_ident = ident
     return root
