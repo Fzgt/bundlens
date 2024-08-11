@@ -29,8 +29,7 @@ def detect_parser(data: StatsData) -> Parser:
         if parser.can_parse(data):
             return parser
     raise UnknownFormatError(
-        "could not detect a supported stats format "
-        "(expected webpack, rollup or vite output)"
+        "could not detect a supported stats format (expected webpack, rollup or vite output)"
     )
 
 

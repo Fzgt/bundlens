@@ -29,8 +29,7 @@ class RollupParser(Parser):
         if not isinstance(output, list):
             return False
         return any(
-            isinstance(item, dict) and item.get("type") in {"chunk", "asset"}
-            for item in output
+            isinstance(item, dict) and item.get("type") in {"chunk", "asset"} for item in output
         )
 
     def parse(self, data: StatsData) -> BundleGraph:

@@ -93,9 +93,7 @@ class BundleGraph:
         if chunk.reported_size is not None:
             return chunk.reported_size
         return sum(
-            self.modules[ident].size
-            for ident in chunk.module_idents
-            if ident in self.modules
+            self.modules[ident].size for ident in chunk.module_idents if ident in self.modules
         )
 
     @property

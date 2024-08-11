@@ -23,10 +23,7 @@ class ViteParser(RollupParser):
             return False
         if data.get("tool") == "vite" or "vite" in data:
             return True
-        return any(
-            isinstance(item, dict) and "viteMetadata" in item
-            for item in data["output"]
-        )
+        return any(isinstance(item, dict) and "viteMetadata" in item for item in data["output"])
 
     def parse(self, data: StatsData) -> BundleGraph:
         graph = super().parse(data)
