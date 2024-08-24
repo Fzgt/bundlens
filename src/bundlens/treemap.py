@@ -10,6 +10,8 @@ from __future__ import annotations
 
 from dataclasses import dataclass
 
+from .graph import TreeNode
+
 
 @dataclass(slots=True)
 class Rect:
@@ -100,3 +102,51 @@ def squarify(values: list[float], rect: Rect) -> list[Rect]:
         return []
     normalized = _normalize(values, rect.area)
     return _squarify(normalized, rect.x, rect.y, rect.w, rect.h)
+
+
+@dataclass(slots=True)
+class Tile:
+    """A single positioned rectangle produced by :func:`layout_tree`."""
+
+    name: str
+    path: str
+    size: int
+    rect: Rect
+    depth: int
+    is_leaf: bool
+    module_ident: str | None = None
+
+
+def layout_tree(root: TreeNode, rect: Rect, *, max_depth: int = 3) -> list[Tile]:
+    """Recursively squarify ``root`` into ``rect``, one :class:`Tile` per node.
+
+    Tiles are emitted parent-before-child so a renderer can paint containers
+    first and nest leaves on top. Children with zero size are skipped, and the
+    recursion stops at ``max_depth`` to keep deep trees legible.
+    """
+    tiles: list[Tile] = []
+
+    def recurse(node: TreeNode, area: Rect, depth: int, path: str) -> None:
+        if depth >= max_depth:
+            return
+        children = [child for child in node.sorted_children() if child.size > 0]
+        if not children:
+            return
+        weights = [float(child.size) for child in children]
+        for child, sub in zip(children, squarify(weights, area), strict=True):
+            child_path = f"{path}/{child.name}" if path else child.name
+            tiles.append(
+                Tile(
+                    name=child.name,
+                    path=child_path,
+                    size=child.size,
+                    rect=sub,
+                    depth=depth + 1,
+                    is_leaf=child.is_leaf,
+                    module_ident=child.module_ident,
+                )
+            )
+            recurse(child, sub, depth + 1, child_path)
+
+    recurse(root, rect, 0, "")
+    return tiles
