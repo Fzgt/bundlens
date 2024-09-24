@@ -7,7 +7,8 @@ from rich.panel import Panel
 from rich.table import Table
 
 from ..analyze import Analysis
-from ..formatting import human_size
+from ..diff import BundleDiff
+from ..formatting import format_delta, human_size
 
 
 def _pct(fraction: float) -> str:
@@ -62,3 +63,40 @@ def render_analysis(analysis: Analysis, console: Console | None = None) -> None:
     console.print(summary_panel(analysis))
     console.print(chunk_table(analysis))
     console.print(modules_table(analysis))
+
+
+def diff_table(diff: BundleDiff) -> Table:
+    table = Table(title="Chunk changes", header_style="bold cyan")
+    table.add_column("Chunk")
+    table.add_column("Before", justify="right")
+    table.add_column("After", justify="right")
+    table.add_column("Δ", justify="right")
+    table.add_column("Status")
+    for delta in diff.chunks:
+        color = "red" if delta.delta > 0 else "green"
+        table.add_row(
+            delta.name,
+            human_size(delta.base_size),
+            human_size(delta.head_size),
+            f"[{color}]{format_delta(delta.delta)}[/{color}]",
+            delta.status,
+        )
+    return table
+
+
+def render_diff(diff: BundleDiff, console: Console | None = None) -> None:
+    """Print a diff report, coloring growth red and shrinkage green."""
+    console = console or Console()
+    color = "red" if diff.total_delta > 0 else "green"
+    console.print(
+        Panel(
+            f"{human_size(diff.base_total)} → {human_size(diff.head_total)}  "
+            f"[{color}]{format_delta(diff.total_delta)}[/{color}]",
+            title="bundlens diff",
+            expand=False,
+        )
+    )
+    if diff.chunks:
+        console.print(diff_table(diff))
+    else:
+        console.print("[green]No chunk size changes.[/green]")
