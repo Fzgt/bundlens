@@ -21,6 +21,7 @@ from .errors import BundlensError
 from .formatting import human_size
 from .parsers.detect import load_graph
 from .report import terminal
+from .report.html_report import render_treemap
 from .report.json_report import render_json
 from .report.markdown_report import render_analysis as render_analysis_md
 from .report.markdown_report import render_diff as render_diff_md
@@ -96,6 +97,15 @@ def cmd_budget(args: argparse.Namespace) -> int:
     return 1
 
 
+def cmd_treemap(args: argparse.Namespace) -> int:
+    graph = load_graph(args.stats)
+    document = render_treemap(graph, width=args.width, height=args.height, max_depth=args.depth)
+    output = args.output or "bundle-treemap.html"
+    Path(output).write_text(document, encoding="utf-8")
+    Console().print(f"[green]wrote[/green] {output} ({human_size(len(document))})")
+    return 0
+
+
 def build_parser() -> argparse.ArgumentParser:
     parser = argparse.ArgumentParser(
         prog="bundlens",
@@ -134,6 +144,16 @@ def build_parser() -> argparse.ArgumentParser:
     budget_cmd.add_argument("--max-total", default=None, help="max total size (e.g. 250KB)")
     budget_cmd.add_argument("--max-chunk", default=None, help="max per-chunk size")
     budget_cmd.set_defaults(func=cmd_budget)
+
+    treemap_cmd = sub.add_parser("treemap", help="render an interactive HTML treemap")
+    treemap_cmd.add_argument("stats", help="path to a stats JSON file")
+    treemap_cmd.add_argument(
+        "-o", "--output", default=None, help="output path (default bundle-treemap.html)"
+    )
+    treemap_cmd.add_argument("--width", type=int, default=960, help="viewport width")
+    treemap_cmd.add_argument("--height", type=int, default=600, help="viewport height")
+    treemap_cmd.add_argument("--depth", type=int, default=3, help="maximum nesting depth")
+    treemap_cmd.set_defaults(func=cmd_treemap)
 
     return parser
 
