@@ -71,10 +71,8 @@ def package_name(name: str) -> str | None:
     rest = parts[last + 1 :]
     if not rest:
         return None
-    if rest[0].startswith("@") and len(rest) >= 2:
-        pkg = "/".join(rest[:2])
-    else:
-        pkg = rest[0]
+    scoped = rest[0].startswith("@") and len(rest) >= 2
+    pkg = "/".join(rest[:2]) if scoped else rest[0]
     return f"node_modules/{pkg}"
 
 
