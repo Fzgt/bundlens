@@ -51,7 +51,10 @@ class Analysis:
 
     @property
     def total_size(self) -> int:
-        return self.total_asset_size or self.total_module_size
+        # "Stat size": the sum of module sizes. Consistent across bundlers, and
+        # unlike the emitted-asset total it is never skewed by tools that report
+        # JS chunks separately from their asset list (Rollup/Vite).
+        return self.total_module_size
 
     @property
     def vendor_share(self) -> float:
