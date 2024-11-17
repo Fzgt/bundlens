@@ -47,8 +47,23 @@ class WebpackParser(Parser):
         for raw in data.get("assets", []):
             graph.add_asset(self._asset(raw))
 
+        self._backfill_chunk_membership(graph)
         graph.meta["hash"] = data.get("hash")
         return graph
+
+    def _backfill_chunk_membership(self, graph: BundleGraph) -> None:
+        """Fill in chunk membership from module ``chunks`` back-references.
+
+        Some webpack configs emit chunks without an inline ``modules`` array
+        (``chunkModules: false``); in that case we recover membership from each
+        module's own ``chunk_ids`` so chunk sizes are still correct.
+        """
+        for chunk in graph.chunks.values():
+            if chunk.module_idents:
+                continue
+            chunk.module_idents = [
+                module.ident for module in graph.iter_modules() if chunk.ident in module.chunk_ids
+            ]
 
     def _module(self, raw: dict[str, Any]) -> Module | None:
         ident = raw.get("id")
