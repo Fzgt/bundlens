@@ -33,6 +33,11 @@ def test_empty_returns_empty() -> None:
     assert squarify([], Rect(0, 0, 10, 10)) == []
 
 
+def test_zero_area_container_returns_empty() -> None:
+    assert squarify([1.0, 2.0], Rect(0, 0, 0, 10)) == []
+    assert squarify([1.0, 2.0], Rect(0, 0, 10, 0)) == []
+
+
 def _tree() -> TreeNode:
     mods = [
         Module(ident="a", name="./src/index.js", size=100),
