@@ -1,8 +1,24 @@
-"""Byte-size formatting helpers shared across reports."""
+"""Byte-size formatting and parsing helpers shared across the package."""
 
 from __future__ import annotations
 
+import re
+from typing import Any
+
+from .errors import BudgetError
+
 _UNITS = ("B", "KB", "MB", "GB", "TB")
+
+_SIZE_UNITS = {
+    "b": 1,
+    "kb": 1024,
+    "kib": 1024,
+    "mb": 1024**2,
+    "mib": 1024**2,
+    "gb": 1024**3,
+    "gib": 1024**3,
+}
+_SIZE_RE = re.compile(r"^([0-9]*\.?[0-9]+)([a-z]*)$")
 
 
 def human_size(num_bytes: float, precision: int = 1) -> str:
@@ -41,3 +57,18 @@ def format_delta(delta: int, precision: int = 1) -> str:
         return "±0 B"
     sign = "+" if delta > 0 else "-"
     return f"{sign}{human_size(abs(delta), precision)}"
+
+
+def parse_size(value: Any) -> int:
+    """Parse a size given as bytes (int/float) or a human string like ``2 MB``."""
+    if isinstance(value, bool):
+        raise BudgetError(f"invalid size: {value!r}")
+    if isinstance(value, int | float):
+        return int(value)
+    match = _SIZE_RE.match(str(value).strip().lower().replace(" ", ""))
+    if match is None:
+        raise BudgetError(f"invalid size: {value!r}")
+    number, unit = match.group(1), match.group(2) or "b"
+    if unit not in _SIZE_UNITS:
+        raise BudgetError(f"unknown size unit in {value!r}")
+    return int(float(number) * _SIZE_UNITS[unit])
