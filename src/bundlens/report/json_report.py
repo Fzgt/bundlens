@@ -18,6 +18,7 @@ def analysis_to_dict(analysis: Analysis) -> dict[str, Any]:
     return {
         "tool": analysis.tool,
         "total_size": analysis.total_size,
+        "estimated_gzip": analysis.estimated_gzip,
         "total_module_size": analysis.total_module_size,
         "total_asset_size": analysis.total_asset_size,
         "module_count": analysis.module_count,

@@ -2,7 +2,7 @@ from __future__ import annotations
 
 import pytest
 
-from bundlens.formatting import format_delta, human_size, percent
+from bundlens.formatting import estimate_gzip, format_delta, human_size, percent
 
 
 @pytest.mark.parametrize(
@@ -34,3 +34,9 @@ def test_format_delta() -> None:
     assert format_delta(0) == "±0 B"
     assert format_delta(2048) == "+2 KB"
     assert format_delta(-1536) == "-1.5 KB"
+
+
+def test_estimate_gzip() -> None:
+    assert estimate_gzip(1000) == 330
+    assert estimate_gzip(1000, ratio=0.5) == 500
+    assert estimate_gzip(0) == 0

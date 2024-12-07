@@ -17,7 +17,8 @@ def render_analysis(analysis: Analysis) -> str:
     lines = [
         f"# Bundle report ({analysis.tool})",
         "",
-        f"- **Total:** {human_size(analysis.total_size)}",
+        f"- **Total:** {human_size(analysis.total_size)} "
+        f"(~{human_size(analysis.estimated_gzip)} gzip)",
         f"- **Modules:** {analysis.module_count}",
         f"- **Chunks:** {analysis.chunk_count}",
         f"- **Vendor:** {human_size(analysis.vendor_size)} ({_pct(analysis.vendor_share)})",
