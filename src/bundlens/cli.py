@@ -14,11 +14,16 @@ from rich.console import Console
 
 from . import __version__
 from .analyze import analyze
+from .budget import Budget, evaluate
+from .config import load_config, parse_size
+from .diff import diff_graphs
 from .errors import BundlensError
+from .formatting import human_size
 from .parsers.detect import load_graph
 from .report import terminal
 from .report.json_report import render_json
 from .report.markdown_report import render_analysis as render_analysis_md
+from .report.markdown_report import render_diff as render_diff_md
 
 
 def _emit(text: str, output: str | None) -> None:
@@ -45,6 +50,52 @@ def cmd_analyze(args: argparse.Namespace) -> int:
     return 0
 
 
+def cmd_diff(args: argparse.Namespace) -> int:
+    base = load_graph(args.base)
+    head = load_graph(args.head)
+    result = diff_graphs(base, head)
+    if args.format == "json":
+        _emit(render_json(result), args.output)
+    elif args.format == "md":
+        _emit(render_diff_md(result), args.output)
+    else:
+        console = Console(record=bool(args.output))
+        terminal.render_diff(result, console)
+        if args.output:
+            _emit(console.export_text(), args.output)
+
+    regressions = result.regressions(min_bytes=parse_size(args.min_delta))
+    if args.fail_on_regression and regressions:
+        print(
+            f"bundlens: {len(regressions)} chunk regression(s) detected",
+            file=sys.stderr,
+        )
+        return 1
+    return 0
+
+
+def cmd_budget(args: argparse.Namespace) -> int:
+    analysis = analyze(load_graph(args.stats))
+    budget = load_config(args.config) if args.config else Budget()
+    if args.max_total is not None:
+        budget.total = parse_size(args.max_total)
+    if args.max_chunk is not None:
+        budget.per_chunk = parse_size(args.max_chunk)
+
+    report = evaluate(analysis, budget)
+    console = Console()
+    if report.ok:
+        console.print(f"[green]✓ within budget[/green] ({human_size(analysis.total_size)})")
+        return 0
+    for violation in report.violations:
+        console.print(
+            f"[red]✗ {violation.scope}[/red]: {human_size(violation.actual)} > "
+            f"{human_size(violation.limit)} "
+            f"(over by {human_size(violation.over_by)})"
+        )
+    return 1
+
+
 def build_parser() -> argparse.ArgumentParser:
     parser = argparse.ArgumentParser(
         prog="bundlens",
@@ -61,6 +112,28 @@ def build_parser() -> argparse.ArgumentParser:
     analyze_cmd.add_argument("--top", type=int, default=10, help="how many largest modules to show")
     analyze_cmd.add_argument("-o", "--output", default=None, help="write output to a file")
     analyze_cmd.set_defaults(func=cmd_analyze)
+
+    diff_cmd = sub.add_parser("diff", help="compare two stats files")
+    diff_cmd.add_argument("base", help="baseline stats JSON")
+    diff_cmd.add_argument("head", help="candidate stats JSON")
+    diff_cmd.add_argument("--format", choices=["table", "json", "md"], default="table")
+    diff_cmd.add_argument("-o", "--output", default=None, help="write output to a file")
+    diff_cmd.add_argument(
+        "--min-delta", default="0", help="ignore chunk growth below this size (e.g. 2KB)"
+    )
+    diff_cmd.add_argument(
+        "--fail-on-regression",
+        action="store_true",
+        help="exit non-zero if any chunk grew beyond --min-delta",
+    )
+    diff_cmd.set_defaults(func=cmd_diff)
+
+    budget_cmd = sub.add_parser("budget", help="enforce a size budget (exit 1 on violation)")
+    budget_cmd.add_argument("stats", help="path to a stats JSON file")
+    budget_cmd.add_argument("--config", default=None, help="bundlens.toml or pyproject.toml")
+    budget_cmd.add_argument("--max-total", default=None, help="max total size (e.g. 250KB)")
+    budget_cmd.add_argument("--max-chunk", default=None, help="max per-chunk size")
+    budget_cmd.set_defaults(func=cmd_budget)
 
     return parser
 
