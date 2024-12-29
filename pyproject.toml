@@ -19,6 +19,9 @@ dependencies = [
 Homepage = "https://github.com/Fzgt/bundlens"
 Issues = "https://github.com/Fzgt/bundlens/issues"
 
+[project.scripts]
+bundlens = "bundlens.cli:main"
+
 [dependency-groups]
 dev = [
     "pytest>=7.4",
