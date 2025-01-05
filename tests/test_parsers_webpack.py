@@ -38,3 +38,18 @@ def test_vendor_detection(webpack_stats: dict[str, Any]) -> None:
     graph = WebpackParser().parse(webpack_stats)
     vendor_modules = [m for m in graph.iter_modules() if m.is_vendor]
     assert len(vendor_modules) == 3
+
+
+def test_backfill_membership_without_chunk_modules() -> None:
+    data = {
+        "modules": [
+            {"id": "./a.js", "name": "./a.js", "size": 100, "chunks": [0]},
+            {"id": "./b.js", "name": "./b.js", "size": 200, "chunks": [0]},
+        ],
+        "chunks": [{"id": 0, "names": ["main"], "files": ["main.js"]}],
+        "assets": [],
+    }
+    graph = WebpackParser().parse(data)
+    chunk = graph.chunks["0"]
+    assert sorted(chunk.module_idents) == ["./a.js", "./b.js"]
+    assert graph.chunk_size(chunk) == 300
