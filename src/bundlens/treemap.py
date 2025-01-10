@@ -98,7 +98,7 @@ def squarify(values: list[float], rect: Rect) -> list[Rect]:
     Weights should be passed largest-first for the tidiest layout. Non-positive
     weights are the caller's responsibility to filter out.
     """
-    if not values:
+    if not values or rect.w <= 0 or rect.h <= 0:
         return []
     normalized = _normalize(values, rect.area)
     return _squarify(normalized, rect.x, rect.y, rect.w, rect.h)
@@ -127,7 +127,7 @@ def layout_tree(root: TreeNode, rect: Rect, *, max_depth: int = 3) -> list[Tile]
     tiles: list[Tile] = []
 
     def recurse(node: TreeNode, area: Rect, depth: int, path: str) -> None:
-        if depth >= max_depth:
+        if depth >= max_depth or area.w <= 0 or area.h <= 0:
             return
         children = [child for child in node.sorted_children() if child.size > 0]
         if not children:
