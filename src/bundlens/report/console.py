@@ -1,4 +1,4 @@
-"""Rich terminal rendering of analyses and diffs."""
+"""Rich console rendering of analyses and diffs."""
 
 from __future__ import annotations
 

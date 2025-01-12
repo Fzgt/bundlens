@@ -20,7 +20,7 @@ from .diff import diff_graphs
 from .errors import BundlensError
 from .formatting import human_size
 from .parsers.detect import load_graph
-from .report import terminal
+from .report import console as console_report
 from .report.html_report import render_treemap
 from .report.json_report import render_json
 from .report.markdown_report import render_analysis as render_analysis_md
@@ -45,7 +45,7 @@ def cmd_analyze(args: argparse.Namespace) -> int:
         _emit(render_analysis_md(analysis), args.output)
     else:
         console = Console(record=bool(args.output))
-        terminal.render_analysis(analysis, console)
+        console_report.render_analysis(analysis, console)
         if args.output:
             _emit(console.export_text(), args.output)
     return 0
@@ -61,7 +61,7 @@ def cmd_diff(args: argparse.Namespace) -> int:
         _emit(render_diff_md(result), args.output)
     else:
         console = Console(record=bool(args.output))
-        terminal.render_diff(result, console)
+        console_report.render_diff(result, console)
         if args.output:
             _emit(console.export_text(), args.output)
 
