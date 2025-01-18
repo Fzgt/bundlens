@@ -19,6 +19,7 @@ def summary_panel(analysis: Analysis) -> Panel:
     """A compact headline panel with the totals."""
     body = (
         f"[bold]{human_size(analysis.total_size)}[/bold] total  "
+        f"([dim]~{human_size(analysis.estimated_gzip)} gzip[/dim])  "
         f"· {analysis.module_count} modules  "
         f"· {analysis.chunk_count} chunks\n"
         f"vendor {human_size(analysis.vendor_size)} ({_pct(analysis.vendor_share)})  "

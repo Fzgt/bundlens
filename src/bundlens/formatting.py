@@ -59,6 +59,16 @@ def format_delta(delta: int, precision: int = 1) -> str:
     return f"{sign}{human_size(abs(delta), precision)}"
 
 
+def estimate_gzip(size: int, ratio: float = 0.33) -> int:
+    """Rough gzip-on-the-wire estimate for a raw byte count.
+
+    JavaScript typically compresses to ~30-40% of its raw size, so a flat ratio
+    is a serviceable ballpark for budgeting.
+    """
+    # TODO: compute the real gzip length when the raw chunk code is available.
+    return int(size * ratio)
+
+
 def parse_size(value: Any) -> int:
     """Parse a size given as bytes (int/float) or a human string like ``2 MB``."""
     if isinstance(value, bool):

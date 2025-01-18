@@ -9,6 +9,7 @@ from __future__ import annotations
 
 from dataclasses import dataclass, field
 
+from .formatting import estimate_gzip
 from .models import BundleGraph
 
 
@@ -59,6 +60,11 @@ class Analysis:
     @property
     def vendor_share(self) -> float:
         return _share(self.vendor_size, self.total_module_size)
+
+    @property
+    def estimated_gzip(self) -> int:
+        """Ballpark gzipped size of the whole bundle."""
+        return estimate_gzip(self.total_size)
 
 
 def analyze(graph: BundleGraph, *, top: int = 10) -> Analysis:
