@@ -1,0 +1,51 @@
+{
+  "hash": "9f3ac1e0b7d2",
+  "version": "5.91.0",
+  "assets": [
+    { "name": "app.9f3ac1.js", "size": 18400, "chunks": [0] },
+    { "name": "vendors.7b21d0.js", "size": 168000, "chunks": [1] },
+    { "name": "app.9f3ac1.css", "size": 5200, "chunks": [0] }
+  ],
+  "chunks": [
+    {
+      "id": 0,
+      "names": ["app"],
+      "files": ["app.9f3ac1.js", "app.9f3ac1.css"],
+      "size": 16100,
+      "entry": true,
+      "initial": true,
+      "modules": [
+        { "id": "./src/index.js", "name": "./src/index.js", "size": 1400, "chunks": [0] },
+        { "id": "./src/App.jsx", "name": "./src/App.jsx", "size": 6200, "chunks": [0] },
+        { "id": "./src/routes.js", "name": "./src/routes.js", "size": 3100, "chunks": [0] },
+        { "id": "./src/api/client.js", "name": "./src/api/client.js", "size": 2600, "chunks": [0] },
+        { "id": "./src/utils/format.js", "name": "./src/utils/format.js", "size": 2800, "chunks": [0] }
+      ]
+    },
+    {
+      "id": 1,
+      "names": ["vendors"],
+      "files": ["vendors.7b21d0.js"],
+      "size": 165000,
+      "entry": false,
+      "initial": true,
+      "modules": [
+        { "id": "./node_modules/react/index.js", "name": "./node_modules/react/index.js", "size": 6800, "chunks": [1] },
+        { "id": "./node_modules/react-dom/index.js", "name": "./node_modules/react-dom/index.js", "size": 118000, "chunks": [1] },
+        { "id": "./node_modules/lodash/lodash.js", "name": "./node_modules/lodash/lodash.js", "size": 27000, "chunks": [1] },
+        { "id": "./node_modules/scheduler/index.js", "name": "./node_modules/scheduler/index.js", "size": 13200, "chunks": [1] }
+      ]
+    }
+  ],
+  "modules": [
+    { "id": "./src/index.js", "name": "./src/index.js", "size": 1400, "chunks": [0] },
+    { "id": "./src/App.jsx", "name": "./src/App.jsx", "size": 6200, "chunks": [0] },
+    { "id": "./src/routes.js", "name": "./src/routes.js", "size": 3100, "chunks": [0] },
+    { "id": "./src/api/client.js", "name": "./src/api/client.js", "size": 2600, "chunks": [0] },
+    { "id": "./src/utils/format.js", "name": "./src/utils/format.js", "size": 2800, "chunks": [0] },
+    { "id": "./node_modules/react/index.js", "name": "./node_modules/react/index.js", "size": 6800, "chunks": [1] },
+    { "id": "./node_modules/react-dom/index.js", "name": "./node_modules/react-dom/index.js", "size": 118000, "chunks": [1] },
+    { "id": "./node_modules/lodash/lodash.js", "name": "./node_modules/lodash/lodash.js", "size": 27000, "chunks": [1] },
+    { "id": "./node_modules/scheduler/index.js", "name": "./node_modules/scheduler/index.js", "size": 13200, "chunks": [1] }
+  ]
+}
