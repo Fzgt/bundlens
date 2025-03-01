@@ -1,0 +1,38 @@
+{
+  "assets": [
+    { "name": "app.js", "size": 92000, "chunks": [0] },
+    { "name": "vendors.js", "size": 214000, "chunks": [1] }
+  ],
+  "chunks": [
+    {
+      "id": 0,
+      "names": ["app"],
+      "files": ["app.js"],
+      "size": 88000,
+      "entry": true,
+      "initial": true,
+      "modules": [
+        { "id": "./src/main.js", "name": "./src/main.js", "size": 42000, "chunks": [0] },
+        { "id": "./src/dashboard.js", "name": "./src/dashboard.js", "size": 46000, "chunks": [0] }
+      ]
+    },
+    {
+      "id": 1,
+      "names": ["vendors"],
+      "files": ["vendors.js"],
+      "size": 210000,
+      "entry": false,
+      "initial": true,
+      "modules": [
+        { "id": "./node_modules/moment/moment.js", "name": "./node_modules/moment/moment.js", "size": 148000, "chunks": [1] },
+        { "id": "./node_modules/chart.js/dist/chart.js", "name": "./node_modules/chart.js/dist/chart.js", "size": 62000, "chunks": [1] }
+      ]
+    }
+  ],
+  "modules": [
+    { "id": "./src/main.js", "name": "./src/main.js", "size": 42000, "chunks": [0] },
+    { "id": "./src/dashboard.js", "name": "./src/dashboard.js", "size": 46000, "chunks": [0] },
+    { "id": "./node_modules/moment/moment.js", "name": "./node_modules/moment/moment.js", "size": 148000, "chunks": [1] },
+    { "id": "./node_modules/chart.js/dist/chart.js", "name": "./node_modules/chart.js/dist/chart.js", "size": 62000, "chunks": [1] }
+  ]
+}

@@ -1,0 +1,9 @@
+# Size budget for the demo app.
+# `bundlens budget stats.json --config bundlens.toml` exits 1 if any limit is hit.
+
+[budget]
+total = "260 KB"
+
+[budget.chunks]
+vendors = "180 KB"   # moment.js pushes this over — the build should fail here
+"app*" = "100 KB"
