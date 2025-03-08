@@ -1,0 +1,23 @@
+{
+  "output": [
+    {
+      "type": "chunk",
+      "fileName": "index.js",
+      "name": "index",
+      "isEntry": true,
+      "modules": {
+        "src/main.ts": { "renderedLength": 3200 },
+        "src/store.ts": { "renderedLength": 4100 }
+      }
+    },
+    {
+      "type": "chunk",
+      "fileName": "vendor.js",
+      "name": "vendor",
+      "isEntry": false,
+      "modules": {
+        "node_modules/vue/dist/vue.runtime.esm-bundler.js": { "renderedLength": 54000 }
+      }
+    }
+  ]
+}

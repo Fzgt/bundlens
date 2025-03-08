@@ -1,0 +1,25 @@
+{
+  "output": [
+    {
+      "type": "chunk",
+      "fileName": "index.js",
+      "name": "index",
+      "isEntry": true,
+      "modules": {
+        "src/main.ts": { "renderedLength": 3400 },
+        "src/store.ts": { "renderedLength": 4100 },
+        "src/charts.ts": { "renderedLength": 2600 }
+      }
+    },
+    {
+      "type": "chunk",
+      "fileName": "vendor.js",
+      "name": "vendor",
+      "isEntry": false,
+      "modules": {
+        "node_modules/vue/dist/vue.runtime.esm-bundler.js": { "renderedLength": 54000 },
+        "node_modules/chart.js/dist/chart.js": { "renderedLength": 62000 }
+      }
+    }
+  ]
+}
