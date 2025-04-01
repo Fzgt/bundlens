@@ -7,7 +7,7 @@ from .formatting import human_size
 from .models import Asset, BundleGraph, Chunk, Module
 from .parsers.detect import detect_format, load_graph, load_stats
 
-__version__ = "0.0.0"
+__version__ = "0.1.0"
 
 __all__ = [
     "Asset",

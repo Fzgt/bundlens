@@ -6,6 +6,8 @@ follow [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ## [Unreleased]
 
+## [0.1.0] - 2026-07-18
+
 ### Added
 
 - Parsers for webpack, Rollup and Vite stats with automatic format detection.
@@ -19,4 +21,5 @@ follow [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
   exiting non-zero on violation.
 - Report formats: rich terminal, JSON, Markdown and HTML.
 
-[Unreleased]: https://github.com/Fzgt/bundlens/commits/main
+[Unreleased]: https://github.com/Fzgt/bundlens/compare/v0.1.0...HEAD
+[0.1.0]: https://github.com/Fzgt/bundlens/releases/tag/v0.1.0
